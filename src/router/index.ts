@@ -1,4 +1,4 @@
-import { createRouter, createWebHistory } from 'vue-router'
+import { createRouter, createWebHashHistory } from 'vue-router' // <-- Geändert zu createWebHashHistory
 
 import LoginView from '@/views/LoginView.vue'
 import SessionView from '@/views/SessionView.vue'
@@ -10,37 +10,31 @@ import AboutMeView from '@/views/AboutMeView.vue'
 import ImpressumView from '@/views/ImpressumView.vue'
 import DatenschutzView from '@/views/DatenschutzView.vue'
 
-
 const router = createRouter({
-
-    history: createWebHistory(import.meta.env.BASE_URL),
+    // Hier nutzen wir jetzt den Web-Hash-History-Modus für Electron:
+    history: createWebHashHistory(import.meta.env.BASE_URL),
 
     routes: [
-
         {
             path: '/',
             name: 'home',
             component: HomeView
         },
-
         {
             path: '/login',
             name: 'login',
             component: LoginView
         },
-
         {
             path: '/sessions',
             name: 'sessions',
             component: SessionView
         },
-
         {
             path: '/progress',
             name: 'progress',
             component: ProgressView
         },
-
         {
             path: '/sessions/:id',
             name: 'session-details',
@@ -76,9 +70,7 @@ const router = createRouter({
             name: 'DatenSchutz',
             component: DatenschutzView
         }
-
     ]
-
 })
 
 export default router

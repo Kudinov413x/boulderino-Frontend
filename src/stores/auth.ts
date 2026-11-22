@@ -13,15 +13,16 @@ export const useAuthStore = defineStore('auth', () => {
     })
 
     async function login(email: string, password: string) {
-
         const response = await loginRequest({
             email,
             password
         })
 
-        token.value = response.token
-
-        localStorage.setItem('token', response.token)
+        // Prüfen, ob der Token überhaupt da ist, bevor wir ihn setzen
+        if (response.token) {
+            token.value = response.token
+            localStorage.setItem('token', response.token)
+        }
     }
 
     function logout() {
