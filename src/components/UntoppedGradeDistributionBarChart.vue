@@ -1,14 +1,7 @@
-
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 
-import {
-  Chart as ChartJS,
-  CategoryScale,
-  LinearScale,
-  BarElement,
-  Tooltip
-} from 'chart.js'
+import { Chart as ChartJS, CategoryScale, LinearScale, BarElement, Tooltip } from 'chart.js'
 
 import type { ChartOptions, TooltipItem } from 'chart.js'
 import { Bar } from 'vue-chartjs'
@@ -17,19 +10,15 @@ import type { components } from '@/types/schema'
 type UntoppedGradeDistributionResponse =
   components['schemas']['UntoppedGradeDistributionResponseDTO']
 
-type UntoppedGradeDistributionEntry =
-  NonNullable<UntoppedGradeDistributionResponse['grades']>[number]
+type UntoppedGradeDistributionEntry = NonNullable<
+  UntoppedGradeDistributionResponse['grades']
+>[number]
 
 const props = defineProps<{
   distribution: UntoppedGradeDistributionResponse
 }>()
 
-ChartJS.register(
-  CategoryScale,
-  LinearScale,
-  BarElement,
-  Tooltip
-)
+ChartJS.register(CategoryScale, LinearScale, BarElement, Tooltip)
 
 const gradeOrder = [
   'FB1',
@@ -53,7 +42,7 @@ const gradeOrder = [
   'FB7_B',
   'FB7_C',
   'FB8',
-  'FB8_PLUS'
+  'FB8_PLUS',
 ]
 
 const hiddenGrades = ref<Set<string>>(new Set())
@@ -65,9 +54,7 @@ const grades = computed<UntoppedGradeDistributionEntry[]>(() => {
 
 const sortedGrades = computed(() => {
   return [...grades.value].sort(
-    (a, b) =>
-      getGradeDifficultyIndex(a.grade) -
-      getGradeDifficultyIndex(b.grade)
+    (a, b) => getGradeDifficultyIndex(a.grade) - getGradeDifficultyIndex(b.grade),
   )
 })
 
@@ -83,42 +70,29 @@ const totalUntopped = computed(() => {
 })
 
 const visibleUntopped = computed(() => {
-  return visibleGrades.value.reduce(
-    (sum, entry) => sum + (entry.absoluteCount ?? 0),
-    0
-  )
+  return visibleGrades.value.reduce((sum, entry) => sum + (entry.absoluteCount ?? 0), 0)
 })
 
 const hasData = computed(() => totalUntopped.value > 0)
 const hasVisibleGrades = computed(() => visibleGrades.value.length > 0)
 
 const chartWrapperStyle = computed(() => {
-  const height = Math.max(
-    280,
-    visibleGrades.value.length * 38 + 50
-  )
+  const height = Math.max(280, visibleGrades.value.length * 38 + 50)
 
   return {
-    height: `${height}px`
+    height: `${height}px`,
   }
 })
 
-function getGradeDifficultyIndex(
-  grade: string | undefined
-): number {
+function getGradeDifficultyIndex(grade: string | undefined): number {
   if (!grade) return Number.MAX_SAFE_INTEGER
 
   const index = gradeOrder.indexOf(grade)
 
-  return index >= 0
-    ? index
-    : Number.MAX_SAFE_INTEGER
+  return index >= 0 ? index : Number.MAX_SAFE_INTEGER
 }
 
-function getGradeColor(
-  grade: string | undefined,
-  alpha = 1
-): string {
+function getGradeColor(grade: string | undefined, alpha = 1): string {
   const index = getGradeDifficultyIndex(grade)
 
   if (index === Number.MAX_SAFE_INTEGER) {
@@ -128,29 +102,22 @@ function getGradeColor(
   const maxIndex = Math.max(gradeOrder.length - 1, 1)
   const difficulty = index / maxIndex
 
-  const lightness = 0.67 - (difficulty - 0.5) * 0.20
-  const chroma = 0.20
+  const lightness = 0.67 - (difficulty - 0.5) * 0.2
+  const chroma = 0.2
   const hue = 42
 
   return `oklch(${lightness} ${chroma} ${hue} / ${alpha})`
 }
 
-function getChartGradeColor(
-  grade: string | undefined
-): string {
-  if (
-    hoveredGrade.value &&
-    hoveredGrade.value !== grade
-  ) {
+function getChartGradeColor(grade: string | undefined): string {
+  if (hoveredGrade.value && hoveredGrade.value !== grade) {
     return getGradeColor(grade, 0.25)
   }
 
   return getGradeColor(grade, 0.95)
 }
 
-function formatPercentage(
-  percentage: number | undefined
-): string {
+function formatPercentage(percentage: number | undefined): string {
   return (percentage ?? 0).toFixed(1)
 }
 
@@ -179,31 +146,23 @@ function showAllGrades() {
 }
 
 const chartData = computed(() => ({
-  labels: visibleGrades.value.map(
-    (entry) => entry.grade ?? ''
-  ),
+  labels: visibleGrades.value.map((entry) => entry.grade ?? ''),
 
   datasets: [
     {
-      data: visibleGrades.value.map(
-        (entry) => entry.absoluteCount ?? 0
-      ),
+      data: visibleGrades.value.map((entry) => entry.absoluteCount ?? 0),
 
-      backgroundColor: visibleGrades.value.map(
-        (entry) => getChartGradeColor(entry.grade)
-      ),
+      backgroundColor: visibleGrades.value.map((entry) => getChartGradeColor(entry.grade)),
 
-      borderColor: visibleGrades.value.map(() =>
-        'rgba(255, 255, 255, 0.08)'
-      ),
+      borderColor: visibleGrades.value.map(() => 'rgba(255, 255, 255, 0.08)'),
 
       borderWidth: 1,
       borderRadius: 6,
       borderSkipped: false,
       barThickness: 20,
-      maxBarThickness: 24
-    }
-  ]
+      maxBarThickness: 24,
+    },
+  ],
 }))
 
 const chartOptions = computed<ChartOptions<'bar'>>(() => ({
@@ -214,7 +173,7 @@ const chartOptions = computed<ChartOptions<'bar'>>(() => ({
 
   animation: {
     duration: 600,
-    easing: 'easeOutQuart'
+    easing: 'easeOutQuart',
   },
 
   scales: {
@@ -222,17 +181,17 @@ const chartOptions = computed<ChartOptions<'bar'>>(() => ({
       beginAtZero: true,
       grid: {
         color: 'rgba(255, 255, 255, 0.06)',
-        drawBorder: false
+        drawBorder: false,
       },
       border: {
-        display: false
+        display: false,
       },
       ticks: {
         color: 'rgba(255, 255, 255, 0.40)',
         precision: 0,
         font: {
-          size: 11
-        }
+          size: 11,
+        },
       },
       title: {
         display: true,
@@ -240,34 +199,34 @@ const chartOptions = computed<ChartOptions<'bar'>>(() => ({
         color: 'rgba(255, 255, 255, 0.55)',
         font: {
           size: 11,
-          weight: 600
+          weight: 600,
         },
         padding: {
-          top: 10
-        }
-      }
+          top: 10,
+        },
+      },
     },
 
     y: {
       grid: {
-        display: false
+        display: false,
       },
       border: {
-        display: false
+        display: false,
       },
       ticks: {
         color: 'rgba(255, 255, 255, 0.72)',
         font: {
           size: 12,
-          weight: 600
-        }
-      }
-    }
+          weight: 600,
+        },
+      },
+    },
   },
 
   plugins: {
     legend: {
-      display: false
+      display: false,
     },
 
     tooltip: {
@@ -285,8 +244,7 @@ const chartOptions = computed<ChartOptions<'bar'>>(() => ({
         },
 
         label(context: TooltipItem<'bar'>) {
-          const entry =
-            visibleGrades.value[context.dataIndex]
+          const entry = visibleGrades.value[context.dataIndex]
 
           if (!entry) return ''
 
@@ -294,73 +252,42 @@ const chartOptions = computed<ChartOptions<'bar'>>(() => ({
           const percentage = formatPercentage(entry.percentage)
 
           return ` ${count} offene Projekte · ${percentage}%`
-        }
-      }
-    }
-  }
+        },
+      },
+    },
+  },
 }))
 </script>
 
 <template>
   <div class="grade-bar-chart">
-    <div
-      v-if="!hasData"
-      class="distribution-fallback"
-    >
-      <div class="fallback-icon">
-        —
-      </div>
+    <div v-if="!hasData" class="distribution-fallback">
+      <div class="fallback-icon">—</div>
 
-      <p>
-        Keine offenen Projekte in dieser Session.
-      </p>
+      <p>Keine offenen Projekte in dieser Session.</p>
     </div>
 
     <template v-else>
-      <div
-        v-if="!hasVisibleGrades"
-        class="distribution-fallback"
-      >
-        <div class="fallback-icon">
-          —
-        </div>
+      <div v-if="!hasVisibleGrades" class="distribution-fallback">
+        <div class="fallback-icon">—</div>
 
-        <p>
-          Keine Grades ausgewählt.
-        </p>
+        <p>Keine Grades ausgewählt.</p>
 
-        <button
-          type="button"
-          class="show-all-button"
-          @click="showAllGrades"
-        >
+        <button type="button" class="show-all-button" @click="showAllGrades">
           Alle Grades anzeigen
         </button>
       </div>
 
-      <div
-        v-else
-        class="chart-layout"
-      >
-        <div
-          class="chart-wrapper"
-          :style="chartWrapperStyle"
-        >
-          <Bar
-            :data="chartData"
-            :options="chartOptions"
-          />
+      <div v-else class="chart-layout">
+        <div class="chart-wrapper" :style="chartWrapperStyle">
+          <Bar :data="chartData" :options="chartOptions" />
         </div>
 
         <aside class="grade-legend">
           <div class="legend-header">
-            <span class="legend-title">
-              Grades
-            </span>
+            <span class="legend-title"> Grades </span>
 
-            <span class="legend-total">
-              {{ visibleUntopped }} / {{ totalUntopped }}
-            </span>
+            <span class="legend-total"> {{ visibleUntopped }} / {{ totalUntopped }} </span>
           </div>
 
           <div class="legend-list">
@@ -370,7 +297,7 @@ const chartOptions = computed<ChartOptions<'bar'>>(() => ({
               type="button"
               class="legend-item"
               :class="{
-                'is-hidden': isHidden(entry.grade)
+                'is-hidden': isHidden(entry.grade),
               }"
               :aria-pressed="!isHidden(entry.grade)"
               @mouseenter="hoveredGrade = entry.grade"
@@ -380,7 +307,7 @@ const chartOptions = computed<ChartOptions<'bar'>>(() => ({
               <span
                 class="legend-color"
                 :style="{
-                  backgroundColor: getGradeColor(entry.grade)
+                  backgroundColor: getGradeColor(entry.grade),
                 }"
               ></span>
 
@@ -392,9 +319,7 @@ const chartOptions = computed<ChartOptions<'bar'>>(() => ({
                 {{ entry.absoluteCount ?? 0 }}
               </span>
 
-              <span class="legend-percentage">
-                {{ formatPercentage(entry.percentage) }}%
-              </span>
+              <span class="legend-percentage"> {{ formatPercentage(entry.percentage) }}% </span>
             </button>
           </div>
 
@@ -529,7 +454,7 @@ const chartOptions = computed<ChartOptions<'bar'>>(() => ({
 .show-all-button {
   margin-top: 12px;
   padding: 7px 10px;
-  border: 1px solid rgba(255, 255, 255, 0.10);
+  border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 7px;
   background: rgba(255, 255, 255, 0.04);
   color: rgba(255, 255, 255, 0.65);

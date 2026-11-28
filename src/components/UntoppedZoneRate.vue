@@ -1,4 +1,3 @@
-
 <script setup lang="ts">
 import type { components } from '@/types/schema'
 
@@ -23,30 +22,23 @@ const zoneRate = computed(() => {
   return props.distribution.zoneRate ?? 0
 })
 
-function formatPercentage(
-  percentage: number | undefined
-): string {
+function formatPercentage(percentage: number | undefined): string {
   return (percentage ?? 0).toFixed(1)
 }
 </script>
 
 <template>
-  <div
-    v-if="totalUntopped > 0"
-    class="zone-indicator"
-  >
+  <div v-if="totalUntopped > 0" class="zone-indicator">
     <div class="zone-indicator-bar">
       <div
         class="zone-indicator-fill"
         :style="{
-          width: `${Math.min(100, Math.max(0, zoneRate))}%`
+          width: `${Math.min(100, Math.max(0, zoneRate))}%`,
         }"
       ></div>
     </div>
 
-    <span class="zone-indicator-value">
-      {{ formatPercentage(zoneRate) }}%
-    </span>
+    <span class="zone-indicator-value"> {{ formatPercentage(zoneRate) }}% </span>
 
     <div class="zone-tooltip">
       Zonenquote: {{ zoneCount }}/{{ totalUntopped }}
@@ -69,7 +61,7 @@ function formatPercentage(
   height: 6px;
   overflow: hidden;
   border-radius: 10px;
-  background: rgba(255, 255, 255, 0.10);
+  background: rgba(255, 255, 255, 0.1);
 }
 
 .zone-indicator-fill {

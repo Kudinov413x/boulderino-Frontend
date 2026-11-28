@@ -3,9 +3,7 @@ import AppNavigation from '@/components/AppNavigation.vue'
 </script>
 
 <template>
+  <AppNavigation />
 
-    <AppNavigation />
-
-    <RouterView />
-
+  <RouterView />
 </template>

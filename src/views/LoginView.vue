@@ -11,94 +11,50 @@ const error = ref<string | null>(null)
 const loading = ref(false)
 
 async function handleLogin() {
+  error.value = null
+  loading.value = true
 
-    error.value = null
-    loading.value = true
+  try {
+    await authStore.login(email.value, password.value)
 
-    try {
-
-        await authStore.login(
-            email.value,
-            password.value
-        )
-
-        console.log('Login erfolgreich!')
-        console.log('JWT:', authStore.token)
-
-    } catch (e) {
-
-        error.value =
-            e instanceof Error
-                ? e.message
-                : 'Login fehlgeschlagen.'
-
-    } finally {
-
-        loading.value = false
-
-    }
+    console.log('Login erfolgreich!')
+    console.log('JWT:', authStore.token)
+  } catch (e) {
+    error.value = e instanceof Error ? e.message : 'Login fehlgeschlagen.'
+  } finally {
+    loading.value = false
+  }
 }
 </script>
 
 <template>
+  <main>
+    <h1>Login</h1>
 
-    <main>
+    <form @submit.prevent="handleLogin">
+      <div>
+        <label for="email"> E-Mail </label>
 
-        <h1>Login</h1>
+        <input id="email" v-model="email" type="email" required />
+      </div>
 
-        <form @submit.prevent="handleLogin">
+      <div>
+        <label for="password"> Passwort </label>
 
-            <div>
+        <input id="password" v-model="password" type="password" required />
+      </div>
 
-                <label for="email">
-                    E-Mail
-                </label>
+      <button type="submit" :disabled="loading">
+        {{ loading ? 'Einloggen...' : 'Einloggen' }}
+      </button>
+    </form>
 
-                <input
-                    id="email"
-                    v-model="email"
-                    type="email"
-                    required
-                />
+    <p v-if="error">
+      {{ error }}
+    </p>
 
-            </div>
-
-            <div>
-
-                <label for="password">
-                    Passwort
-                </label>
-
-                <input
-                    id="password"
-                    v-model="password"
-                    type="password"
-                    required
-                />
-
-            </div>
-
-            <button
-                type="submit"
-                :disabled="loading"
-            >
-                {{ loading? 'Einloggen...' : 'Einloggen' }}
-            </button>
-
-        </form>
-
-        <p v-if="error">
-            {{ error }}
-        </p>
-
-        <p v-if="authStore.isLoggedIn">
-            Du bist eingeloggt! 🎉
-        </p>
-        <p v-if="authStore.token">
-            Dein Token:
-        </p>
-        <pre v-if="authStore.token">{{ authStore.token }}</pre>
-
-    </main>
-
+    <p v-if="authStore.isLoggedIn">Du bist eingeloggt! 🎉</p>
+    <p v-if="authStore.token">Dein Token:</p>
+    <pre v-if="authStore.token">{{ authStore.token }}</pre>
+  </main>
 </template>

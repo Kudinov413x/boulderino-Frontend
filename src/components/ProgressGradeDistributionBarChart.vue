@@ -1,32 +1,19 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import {
-  Chart as ChartJS,
-  CategoryScale,
-  LinearScale,
-  BarElement,
-  Tooltip
-} from 'chart.js'
+import { Chart as ChartJS, CategoryScale, LinearScale, BarElement, Tooltip } from 'chart.js'
 import type { ChartOptions, TooltipItem } from 'chart.js'
 import { Bar } from 'vue-chartjs'
 import type { components } from '@/types/schema'
 
-type GradeDistributionResponse =
-  components['schemas']['GradeDistributionResponseDTO']
+type GradeDistributionResponse = components['schemas']['GradeDistributionResponseDTO']
 
-type GradeDistributionEntry =
-  NonNullable<GradeDistributionResponse['grades']>[number]
+type GradeDistributionEntry = NonNullable<GradeDistributionResponse['grades']>[number]
 
 const props = defineProps<{
   distribution: GradeDistributionResponse
 }>()
 
-ChartJS.register(
-  CategoryScale,
-  LinearScale,
-  BarElement,
-  Tooltip
-)
+ChartJS.register(CategoryScale, LinearScale, BarElement, Tooltip)
 
 const gradeOrder = [
   'FB1',
@@ -50,7 +37,7 @@ const gradeOrder = [
   'FB7_B',
   'FB7_C',
   'FB8',
-  'FB8_PLUS'
+  'FB8_PLUS',
 ]
 
 const hiddenGrades = ref<Set<string>>(new Set())
@@ -66,9 +53,7 @@ const grades = computed<GradeDistributionEntry[]>(() => {
  */
 const sortedGrades = computed(() => {
   return [...grades.value].sort(
-    (a, b) =>
-      getGradeDifficultyIndex(a.grade) -
-      getGradeDifficultyIndex(b.grade)
+    (a, b) => getGradeDifficultyIndex(a.grade) - getGradeDifficultyIndex(b.grade),
   )
 })
 
@@ -80,17 +65,11 @@ const visibleGrades = computed(() => {
 })
 
 const totalTops = computed(() => {
-  return grades.value.reduce(
-    (sum, entry) => sum + (entry.absoluteTops ?? 0),
-    0
-  )
+  return grades.value.reduce((sum, entry) => sum + (entry.absoluteTops ?? 0), 0)
 })
 
 const visibleTops = computed(() => {
-  return visibleGrades.value.reduce(
-    (sum, entry) => sum + (entry.absoluteTops ?? 0),
-    0
-  )
+  return visibleGrades.value.reduce((sum, entry) => sum + (entry.absoluteTops ?? 0), 0)
 })
 
 const hasData = computed(() => totalTops.value > 0)
@@ -101,26 +80,19 @@ const hasVisibleGrades = computed(() => visibleGrades.value.length > 0)
  * Dadurch bleiben die Balken auch bei vielen Grades gut lesbar.
  */
 const chartWrapperStyle = computed(() => {
-  const height = Math.max(
-    280,
-    visibleGrades.value.length * 38 + 50
-  )
+  const height = Math.max(280, visibleGrades.value.length * 38 + 50)
 
   return {
-    height: `${height}px`
+    height: `${height}px`,
   }
 })
 
-function getGradeDifficultyIndex(
-  grade: string | undefined
-): number {
+function getGradeDifficultyIndex(grade: string | undefined): number {
   if (!grade) return Number.MAX_SAFE_INTEGER
 
   const index = gradeOrder.indexOf(grade)
 
-  return index >= 0
-    ? index
-    : Number.MAX_SAFE_INTEGER
+  return index >= 0 ? index : Number.MAX_SAFE_INTEGER
 }
 
 /**
@@ -128,10 +100,7 @@ function getGradeDifficultyIndex(
  * leichte Grades = heller
  * schwere Grades = dunkler
  */
-function getGradeColor(
-  grade: string | undefined,
-  alpha = 1
-): string {
+function getGradeColor(grade: string | undefined, alpha = 1): string {
   const index = getGradeDifficultyIndex(grade)
 
   if (index === Number.MAX_SAFE_INTEGER) {
@@ -141,29 +110,22 @@ function getGradeColor(
   const maxIndex = Math.max(gradeOrder.length - 1, 1)
   const difficulty = index / maxIndex
 
-  const lightness = 0.75 - difficulty * 0.70
-  const chroma = 0.50 + difficulty * 0.08
+  const lightness = 0.75 - difficulty * 0.7
+  const chroma = 0.5 + difficulty * 0.08
   const hue = 210 - difficulty * 10
 
   return `oklch(${lightness} ${chroma} ${hue} / ${alpha})`
 }
 
-function getChartGradeColor(
-  grade: string | undefined
-): string {
-  if (
-    hoveredGrade.value &&
-    hoveredGrade.value !== grade
-  ) {
+function getChartGradeColor(grade: string | undefined): string {
+  if (hoveredGrade.value && hoveredGrade.value !== grade) {
     return getGradeColor(grade, 0.25)
   }
 
   return getGradeColor(grade, 0.95)
 }
 
-function formatPercentage(
-  percentage: number | undefined
-): string {
+function formatPercentage(percentage: number | undefined): string {
   return (percentage ?? 0).toFixed(1)
 }
 
@@ -195,23 +157,15 @@ function showAllGrades() {
  * Chart-Daten
  */
 const chartData = computed(() => ({
-  labels: visibleGrades.value.map(
-    (entry) => entry.grade ?? ''
-  ),
+  labels: visibleGrades.value.map((entry) => entry.grade ?? ''),
 
   datasets: [
     {
-      data: visibleGrades.value.map(
-        (entry) => entry.absoluteTops ?? 0
-      ),
+      data: visibleGrades.value.map((entry) => entry.absoluteTops ?? 0),
 
-      backgroundColor: visibleGrades.value.map(
-        (entry) => getChartGradeColor(entry.grade)
-      ),
+      backgroundColor: visibleGrades.value.map((entry) => getChartGradeColor(entry.grade)),
 
-      borderColor: visibleGrades.value.map(() =>
-        'rgba(255, 255, 255, 0.08)'
-      ),
+      borderColor: visibleGrades.value.map(() => 'rgba(255, 255, 255, 0.08)'),
 
       borderWidth: 1,
 
@@ -221,9 +175,9 @@ const chartData = computed(() => ({
 
       barThickness: 20,
 
-      maxBarThickness: 24
-    }
-  ]
+      maxBarThickness: 24,
+    },
+  ],
 }))
 
 const chartOptions = computed<ChartOptions<'bar'>>(() => ({
@@ -234,168 +188,130 @@ const chartOptions = computed<ChartOptions<'bar'>>(() => ({
 
   animation: {
     duration: 600,
-    easing: 'easeOutQuart'
+    easing: 'easeOutQuart',
   },
 
-scales: {
-x: {
-    beginAtZero: true,
-    grid: {
+  scales: {
+    x: {
+      beginAtZero: true,
+      grid: {
         color: 'rgba(255, 255, 255, 0.06)',
-        drawBorder: false
-    },
-    border: {
-        display: false
-    },
+        drawBorder: false,
+      },
+      border: {
+        display: false,
+      },
 
-    ticks: {
+      ticks: {
         color: 'rgba(255, 255, 255, 0.40)',
         precision: 0,
         font: {
-            size: 11
-        }
-    },
-    title: {
+          size: 11,
+        },
+      },
+      title: {
         display: true,
         text: 'Erreichte Tops',
         color: 'rgba(255, 255, 255, 0.55)',
         font: {
-            size: 11,
-            weight: 600
+          size: 11,
+          weight: 600,
         },
         padding: {
-            top: 10
-        }
-    }
-},
-
-y: {
-    grid: {
-    display: false
+          top: 10,
+        },
+      },
     },
 
-    border: {
-    display: false
+    y: {
+      grid: {
+        display: false,
+      },
+
+      border: {
+        display: false,
+      },
+
+      ticks: {
+        color: 'rgba(255, 255, 255, 0.72)',
+        font: {
+          size: 12,
+          weight: 600,
+        },
+      },
+    },
+  },
+
+  plugins: {
+    legend: {
+      display: false,
     },
 
-    ticks: {
-    color: 'rgba(255, 255, 255, 0.72)',
-    font: {
-        size: 12,
-        weight: 600
-    }
-    }
-}
-},
+    tooltip: {
+      backgroundColor: '#181818',
 
-plugins: {
-legend: {
-    display: false
-},
+      titleColor: '#ffffff',
 
-tooltip: {
-    backgroundColor: '#181818',
+      bodyColor: 'rgba(255, 255, 255, 0.72)',
 
-    titleColor: '#ffffff',
+      borderColor: 'rgba(255, 255, 255, 0.12)',
 
-    bodyColor: 'rgba(255, 255, 255, 0.72)',
+      borderWidth: 1,
 
-    borderColor: 'rgba(255, 255, 255, 0.12)',
+      padding: 12,
 
-    borderWidth: 1,
+      displayColors: false,
 
-    padding: 12,
+      callbacks: {
+        title(context: TooltipItem<'bar'>[]) {
+          return context[0]?.label ?? ''
+        },
 
-    displayColors: false,
+        label(context: TooltipItem<'bar'>) {
+          const entry = visibleGrades.value[context.dataIndex]
 
-    callbacks: {
-    title(
-        context: TooltipItem<'bar'>[]
-    ) {
-        return context[0]?.label ?? ''
+          if (!entry) return ''
+
+          const tops = entry.absoluteTops ?? 0
+          const percentage = formatPercentage(entry.percentage)
+
+          return ` ${tops} Tops · ${percentage}%`
+        },
+      },
     },
-
-    label(
-        context: TooltipItem<'bar'>
-    ) {
-        const entry =
-        visibleGrades.value[context.dataIndex]
-
-        if (!entry) return ''
-
-        const tops = entry.absoluteTops ?? 0
-        const percentage = formatPercentage(
-        entry.percentage
-        )
-
-        return ` ${tops} Tops · ${percentage}%`
-    }
-    }
-}
-}
+  },
 }))
 </script>
 
 <template>
-    <div class="grade-bar-chart">
-        <div
-            v-if="!hasData"
-            class="distribution-fallback"
-        >
-        <div class="fallback-icon">
-            —
-        </div>
+  <div class="grade-bar-chart">
+    <div v-if="!hasData" class="distribution-fallback">
+      <div class="fallback-icon">—</div>
 
-        <p>
-            Noch keine Grade-Daten vorhanden.
-        </p>
+      <p>Noch keine Grade-Daten vorhanden.</p>
     </div>
 
     <template v-else>
-        <div
-            v-if="!hasVisibleGrades"
-            class="distribution-fallback"
-        >
-            <div class="fallback-icon">
-                —
-            </div>
+      <div v-if="!hasVisibleGrades" class="distribution-fallback">
+        <div class="fallback-icon">—</div>
 
-            <p>
-                Keine Grades ausgewählt.
-            </p>
+        <p>Keine Grades ausgewählt.</p>
 
-            <button
-                type="button"
-                class="show-all-button"
-                @click="showAllGrades"
-            >
-                Alle Grades anzeigen
-            </button>
-        </div>
+        <button type="button" class="show-all-button" @click="showAllGrades">
+          Alle Grades anzeigen
+        </button>
+      </div>
 
-      <div
-        v-else
-        class="chart-layout"
-      >
-        <div
-          class="chart-wrapper"
-          :style="chartWrapperStyle"
-        >
-          <Bar
-            :data="chartData"
-            :options="chartOptions"
-          />
+      <div v-else class="chart-layout">
+        <div class="chart-wrapper" :style="chartWrapperStyle">
+          <Bar :data="chartData" :options="chartOptions" />
         </div>
 
         <aside class="grade-legend">
           <div class="legend-header">
-            <span class="legend-title">
-              Grades
-            </span>
+            <span class="legend-title"> Grades </span>
 
-            <span class="legend-total">
-              {{ visibleTops }} / {{ totalTops }}
-            </span>
+            <span class="legend-total"> {{ visibleTops }} / {{ totalTops }} </span>
           </div>
 
           <div class="legend-list">
@@ -405,24 +321,17 @@ tooltip: {
               type="button"
               class="legend-item"
               :class="{
-                'is-hidden': isHidden(entry.grade)
+                'is-hidden': isHidden(entry.grade),
               }"
               :aria-pressed="!isHidden(entry.grade)"
-              @mouseenter="
-                hoveredGrade = entry.grade
-              "
-              @mouseleave="
-                hoveredGrade = undefined
-              "
-              @click="
-                toggleGrade(entry.grade)
-              "
+              @mouseenter="hoveredGrade = entry.grade"
+              @mouseleave="hoveredGrade = undefined"
+              @click="toggleGrade(entry.grade)"
             >
               <span
                 class="legend-color"
                 :style="{
-                  backgroundColor:
-                    getGradeColor(entry.grade)
+                  backgroundColor: getGradeColor(entry.grade),
                 }"
               />
 
@@ -434,9 +343,7 @@ tooltip: {
                 {{ entry.absoluteTops ?? 0 }}
               </span>
 
-              <span class="legend-percentage">
-                {{ formatPercentage(entry.percentage) }}%
-              </span>
+              <span class="legend-percentage"> {{ formatPercentage(entry.percentage) }}% </span>
             </button>
           </div>
 
@@ -583,7 +490,7 @@ tooltip: {
   margin-top: 12px;
   padding: 7px 10px;
 
-  border: 1px solid rgba(255, 255, 255, 0.10);
+  border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 7px;
 
   background: rgba(255, 255, 255, 0.04);
@@ -652,11 +559,11 @@ tooltip: {
     padding-top: 0;
   }
 
-.legend-list {
+  .legend-list {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     max-height: none;
-}
+  }
 }
 
 @media (max-width: 600px) {

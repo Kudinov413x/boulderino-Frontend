@@ -22,9 +22,7 @@ const error = ref<string | null>(null)
 const now = new Date()
 const todayKey = toDateKey(now)
 
-const displayedMonth = ref(
-  new Date(now.getFullYear(), now.getMonth(), 1)
-)
+const displayedMonth = ref(new Date(now.getFullYear(), now.getMonth(), 1))
 
 const selectedDate = ref<string | null>(todayKey)
 
@@ -55,19 +53,16 @@ function sessionDateKey(date: string | null | undefined): string {
 const monthTitle = computed(() =>
   displayedMonth.value.toLocaleDateString('de-DE', {
     month: 'long',
-    year: 'numeric'
-  })
+    year: 'numeric',
+  }),
 )
 
-const currentMonthStart = new Date(
-  now.getFullYear(),
-  now.getMonth(),
-  1
-)
+const currentMonthStart = new Date(now.getFullYear(), now.getMonth(), 1)
 
-const isCurrentMonth = computed(() =>
-  displayedMonth.value.getFullYear() === currentMonthStart.getFullYear() &&
-  displayedMonth.value.getMonth() === currentMonthStart.getMonth()
+const isCurrentMonth = computed(
+  () =>
+    displayedMonth.value.getFullYear() === currentMonthStart.getFullYear() &&
+    displayedMonth.value.getMonth() === currentMonthStart.getMonth(),
 )
 
 const sessionDates = computed(() => {
@@ -100,7 +95,7 @@ const calendarDays = computed<(CalendarDay | null)[]>(() => {
       key,
       day,
       hasSessions: sessionDates.value.has(key),
-      isToday: key === todayKey
+      isToday: key === todayKey,
     })
   }
 
@@ -111,10 +106,8 @@ const selectedSessions = computed(() => {
   if (!selectedDate.value) return []
 
   return sessions.value
-    .filter(session => sessionDateKey(session.date) === selectedDate.value)
-    .sort((a, b) =>
-      sessionDateKey(b.date).localeCompare(sessionDateKey(a.date))
-    )
+    .filter((session) => sessionDateKey(session.date) === selectedDate.value)
+    .sort((a, b) => sessionDateKey(b.date).localeCompare(sessionDateKey(a.date)))
 })
 
 const selectedDateLabel = computed(() => {
@@ -143,7 +136,7 @@ const selectedDateLabel = computed(() => {
   return new Date(year, month - 1, day).toLocaleDateString('de-DE', {
     weekday: 'long',
     day: 'numeric',
-    month: 'long'
+    month: 'long',
   })
 })
 
@@ -151,7 +144,7 @@ function previousMonth() {
   displayedMonth.value = new Date(
     displayedMonth.value.getFullYear(),
     displayedMonth.value.getMonth() - 1,
-    1
+    1,
   )
   selectedDate.value = null
 }
@@ -162,7 +155,7 @@ function nextMonth() {
   displayedMonth.value = new Date(
     displayedMonth.value.getFullYear(),
     displayedMonth.value.getMonth() + 1,
-    1
+    1,
   )
   selectedDate.value = null
 }
@@ -186,7 +179,7 @@ function formatSessionTime(date: string | undefined) {
 
   return parsed.toLocaleTimeString('de-DE', {
     hour: '2-digit',
-    minute: '2-digit'
+    minute: '2-digit',
   })
 }
 
@@ -237,9 +230,7 @@ onMounted(async () => {
 
     <p class="month-title">{{ monthTitle }}</p>
 
-    <p v-if="loading" class="calendar-message">
-      Kalender wird geladen …
-    </p>
+    <p v-if="loading" class="calendar-message">Kalender wird geladen …</p>
 
     <p v-else-if="error" class="calendar-message calendar-error">
       {{ error }}
@@ -264,7 +255,7 @@ onMounted(async () => {
             :class="{
               'has-sessions': day.hasSessions,
               'is-today': day.isToday,
-              'is-selected': selectedDate === day.key
+              'is-selected': selectedDate === day.key,
             }"
             :aria-label="`${day.day}${day.hasSessions ? ', Session vorhanden' : ''}`"
           >
@@ -291,9 +282,7 @@ onMounted(async () => {
           {{ selectedDate ? selectedDateLabel : 'Tag auswählen' }}
         </h4>
 
-        <p v-if="!selectedDate" class="calendar-message">
-          Wähle einen Tag im Kalender aus.
-        </p>
+        <p v-if="!selectedDate" class="calendar-message">Wähle einen Tag im Kalender aus.</p>
 
         <p v-else-if="selectedSessions.length === 0" class="calendar-message">
           Für diesen Tag gibt es keine Sessions.
@@ -501,49 +490,49 @@ onMounted(async () => {
 }
 
 .calendar-session {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.75rem;
-    width: 100%;
-    margin-top: 0.5rem;
-    padding: 0.8rem;
-    border: 1px solid var(--border-color, rgba(255, 255, 255, 0.09));
-    border-radius: 12px;
-    background: transparent;
-    color: inherit;
-    text-align: left;
-    cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+  margin-top: 0.5rem;
+  padding: 0.8rem;
+  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.09));
+  border-radius: 12px;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
 }
 
 .calendar-session:hover {
-    background: rgba(255, 255, 255, 0.04);
+  background: rgba(255, 255, 255, 0.04);
 }
 
 .calendar-session-copy {
-    display: flex;
-    flex-direction: column;
-    gap: 0.25rem;
-    min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
 }
 
 .calendar-session-copy strong {
-    overflow-wrap: anywhere;
-    font-size: 0.85rem;
+  overflow-wrap: anywhere;
+  font-size: 0.85rem;
 }
 
 .calendar-session-copy small {
-    color: var(--muted-text, #999);
-    font-size: 0.75rem;
+  color: var(--muted-text, #999);
+  font-size: 0.75rem;
 }
 
 .calendar-session-time {
-    display: flex;
-    flex-shrink: 0;
-    align-items: center;
-    gap: 0.6rem;
-    color: var(--muted-text, #999);
-    font-size: 0.8rem;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--muted-text, #999);
+  font-size: 0.8rem;
 }
 
 @media (max-width: 420px) {
