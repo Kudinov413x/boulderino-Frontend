@@ -28,6 +28,10 @@ This repository contains the frontend application, built with Vue.js. It communi
 | ------------------- | -------------------- |
 | Add screenshot here | Add screenshot here  |
 
+
+For a complete visual overview of all application views and features, see the [Screenshot Gallery](docs/screenshots/README.md).
+
+
 ## Tech Stack
 
 - **Frontend:** Vue.js, TypeScript, Vite
@@ -94,6 +98,32 @@ The application will be available at the local address displayed in your termina
 ## Related Repository
 
 - [Boulder Diary – Backend](https://github.com/Kudinov413x/boulderino)
+
+## API Documentation
+
+The backend provides a RESTful API that enables communication between the Vue.js frontend and the Spring Boot application.
+
+The API supports the management of climbing sessions, user-related data, and individualized performance feedback.
+
+### API Features
+
+- REST endpoints for application data
+- JSON-based request and response handling
+- DTO-based data transfer
+- Token-based authentication using Spring Security
+- Centralized request validation and error handling
+
+### Interactive API Documentation
+
+The API documentation is generated using OpenAPI and Swagger UI.
+
+After starting the backend locally, the interactive documentation can be accessed at:
+
+`http://localhost:8080/swagger-ui.html`
+
+The OpenAPI specification is available at:
+
+`http://localhost:8080/v3/api-docs`
 
 ## Future Improvements
 
