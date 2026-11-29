@@ -7,10 +7,10 @@ This gallery provides a detailed visual overview of the Boulder Diary applicatio
 
 Overview of the main dashboard and the user's climbing activity.
 
-![Dashboard](ATC_DashBoard1.png)
-![Dashboard](ATC_DashBoard2.png)
-![Dashboard](ATC_DashBoard3.png)
-![Dashboard](ATC_DashBoard4.png)
+![Dashboard](ATC_DashBoard1.PNG)
+![Dashboard](ATC_DashBoard2.PNG)
+![Dashboard](ATC_DashBoard3.PNG)
+![Dashboard](ATC_DashBoard4.PNG)
 
 ## 2. Session Management
 
