@@ -47,7 +47,7 @@ The frontend communicates with the backend through HTTP requests to retrieve, cr
 The following diagram illustrates the overall system architecture
 and the communication between frontend, backend and database.
 
-![Boulder Diary System Architecture](docs/architecture/system-architecture.svg)
+![Boulder Diary System Architecture](docs/architecture/ATC_ComponentDiagram.svg)
 
 ## Installation & Setup
 
