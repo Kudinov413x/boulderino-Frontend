@@ -1,1 +1,103 @@
-Das Frontend für das online BoulderTagebuch boulderino mit Vue.js.
+# Boulder Diary – Frontend
+
+## Overview
+
+Above the Clouds is an application designed to track bouldering sessions, monitor personal climbing progress, and provide individualized performance feedback.
+
+The original development name of the application was `boulderino`, which may still appear throughout the codebase. Both `boulderino` and `Above the Clouds` refer to the same application and can therefore be used interchangeably.
+
+This repository contains the frontend application, built with Vue.js. It communicates with a separate backend REST API to manage climbing sessions and retrieve performance-related data.
+
+## Features
+
+- Create custom boulder problems with multiple attributes (grade, grip type, wall angle, climbing style, and route character).
+- Record and manage bouldering sessions.
+- Track personal climbing performance and progress.
+- Identify individual strengths and weaknesses through a composite scoring system.
+- Receive personalized performance feedback.
+- Calculate highlights from recent sessions based on a relevance score ranking.
+- Visualize training-related data.
+- Interact with a user-friendly interface for managing climbing activities.
+- View performance metrics and progress through color-coded visualizations.
+
+## Screenshots
+
+<!-- Add screenshots of your application here -->
+
+| Dashboard           | Performance Feedback |
+| ------------------- | -------------------- |
+| Add screenshot here | Add screenshot here  |
+
+## Tech Stack
+
+- **Frontend:** Vue.js, TypeScript, Vite
+- **Backend:** Java, Spring Boot (Spring Web, Spring Security), Spring Data JPA (Hibernate), Maven
+- **Database:** MariaDB
+- **API:** REST
+
+## Architecture
+
+The application is divided into two separate repositories:
+
+- **Frontend:** Vue.js application responsible for the user interface and user interactions.
+- **Backend:** Java Spring Boot REST API responsible for business logic, data processing, and database communication.
+
+The frontend communicates with the backend through HTTP requests to retrieve, create, and manage application data.
+
+## Installation & Setup
+
+### Prerequisites
+
+- Node.js
+- npm
+- A running backend application, either locally or accessible through a configured API endpoint.
+
+### Installation
+
+Clone the repository:
+
+```bash
+git clone YOUR_FRONTEND_REPOSITORY_URL
+```
+
+Navigate to the project directory:
+
+```bash
+cd YOUR_FRONTEND_PROJECT_DIRECTORY
+```
+
+Install the dependencies:
+
+```bash
+npm install
+```
+
+### Configuration
+
+<!-- Document environment variables or API configuration here -->
+
+Configure the backend API URL if required by the application.
+
+### Run the Development Server
+
+```bash
+npm run dev
+```
+
+The application will be available at the local address displayed in your terminal.
+
+## Related Repository
+
+- [Boulder Diary – Backend](https://github.com/Kudinov413x/boulderino)
+
+## Future Improvements
+
+- **Improved grip type handling:** Grip types could be implemented using a `HashSet` or `@ElementCollection` to account for different holds used on the same route.
+- **Support for multiple grading scales:** Different bouldering gyms use different grading systems. Currently, the application only supports the Fontainebleau grading scale. Supporting multiple scales and implementing a central conversion function would allow grades to be translated into a unified scoring system.
+- **AI-assisted boulder creation:** Introduce a feature that allows users to create boulder problems from pictures by analyzing them with AI.
+- **Personalized training strategies:** Implement features for individual training strategies and long-term training plans.
+- **Further testing and optimization:** Expand test coverage and continuously improve application performance and maintainability.
+
+## Author
+
+Developed as a personal portfolio project to demonstrate skills in frontend and backend development, API integration, database design, and application architecture.
