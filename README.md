@@ -33,9 +33,9 @@ This repository contains the frontend application, built with Vue.js. It communi
 
 ## Screenshots
 
-| Landing Page                        | Dashboard                        | Recreating Boulders                            | Indepth Analysis                        |
-| ----------------------------------- | -------------------------------- | ---------------------------------------------- | --------------------------------------- |
-| ![LandingPage](ATC_LandingPage.gif) | ![Dashboard](ATC_DashBoard1.PNG) | ![BoulderCreation](ATC_CreatingNewBoulder.PNG) | ![ProgressView6](ATC_ProgressView6.PNG) |
+| Landing Page                                         | Dashboard                                         | Recreating Boulders                                             | Indepth Analysis                                         |
+| ---------------------------------------------------- | ------------------------------------------------- | --------------------------------------------------------------- | -------------------------------------------------------- |
+| ![LandingPage](docs/screenshots/ATC_LandingPage.gif) | ![Dashboard](docs/screenshots/ATC_DashBoard1.PNG) | ![BoulderCreation](docs/screenshots/ATC_CreatingNewBoulder.PNG) | ![ProgressView6](docs/screenshots/ATC_ProgressView6.PNG) |
 
 For a complete visual overview of all application views and features, see the [Screenshot Gallery](docs/screenshots/README.md).
 
