@@ -33,6 +33,8 @@ This repository contains the frontend application, built with Vue.js. It communi
 
 ## Screenshots
 
+For a complete visual overview and more detailed explanation of all application views and features, see the [Screenshot Gallery](docs/screenshots/README.md).
+
 <table>
   <tr>
     <td align="center">Landing Page</td>
@@ -42,13 +44,11 @@ This repository contains the frontend application, built with Vue.js. It communi
   </tr>
   <tr>
     <td><img src="docs/screenshots/ATC_LandingPage.gif" width="300"></td>
-    <td><img src="docs/screenshots/ATC_DashBoard1.PNG" width="300"></td>
-    <td><img src="docs/screenshots/ATC_CreatingNewBoulder.PNG" width="300"></td>
-    <td><img src="docs/screenshots/ATC_ProgressView6.PNG" width="300"></td>
+    <td><img src="docs/screenshots/ATC_DashBoard1.PNG" width="500"></td>
+    <td><img src="docs/screenshots/ATC_CreatingNewBoulder.PNG" width="500"></td>
+    <td><img src="docs/screenshots/ATC_ProgressView6.PNG" width="500"></td>
   </tr>
 </table>
-
-For a complete visual overview of all application views and features, see the [Screenshot Gallery](docs/screenshots/README.md).
 
 ## Tech Stack
 
