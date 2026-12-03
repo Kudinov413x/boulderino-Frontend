@@ -2,23 +2,34 @@
 
 ## Overview
 
-Above the Clouds is an application designed to track bouldering sessions, monitor personal climbing progress, and provide individualized performance feedback.
+Above the Clouds is an application for bouldering enthusiasts to track climbing sessions, analyze performance, and monitor their progress over time.
 
-The original development name of the application was `boulderino`, which may still appear throughout the codebase. Both `boulderino` and `Above the Clouds` refer to the same application and can therefore be used interchangeably.
+The original development name of the application has been `boulderino`, which may still appear throughout the codebase. Both `boulderino` and `Above the Clouds` refer to the same application and can therefore be used interchangeably.
+
+The application goes beyond basic session tracking by providing detailed statistics, personalized performance insights, and visualizations based on a user's climbing history.
 
 This repository contains the frontend application, built with Vue.js. It communicates with a separate backend REST API to manage climbing sessions and retrieve performance-related data.
 
 ## Features
 
-- Create custom boulder problems with multiple attributes (grade, grip type, wall angle, climbing style, and route character).
-- Record and manage bouldering sessions.
-- Track personal climbing performance and progress.
-- Identify individual strengths and weaknesses through a composite scoring system.
-- Receive personalized performance feedback.
-- Calculate highlights from recent sessions based on a relevance score ranking.
-- Visualize training-related data.
-- Interact with a user-friendly interface for managing climbing activities.
-- View performance metrics and progress through color-coded visualizations.
+### Session Tracking
+
+- Create and manage bouldering sessions containing custom boulder problems with multiple attributes (grade, grip type, wall angle, climbing style, and route character).
+- Record attempts, tops, zones, and flashes for individual boulder problems.
+- Add personal notes and classify sessions by training type.
+
+### Performance Analysis
+
+- Analyze climbing performance across sessions and grade levels.
+- Visualize grade distributions and performance trends over time.
+- Identify strengths and weaknesses based on recorded climbing data.
+- Compare individual sessions with previous training sessions.
+
+### Personalized Insights
+
+- Detect achievements and highlights from recent sessions.
+- Identify the most efficient sends and most challenging projects.
+- Generate performance insights based on a user's climbing history.
 
 ## Screenshots
 
@@ -28,9 +39,7 @@ This repository contains the frontend application, built with Vue.js. It communi
 | ------------------- | -------------------- |
 | Add screenshot here | Add screenshot here  |
 
-
 For a complete visual overview of all application views and features, see the [Screenshot Gallery](docs/screenshots/README.md).
-
 
 ## Tech Stack
 
