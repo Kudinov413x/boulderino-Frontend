@@ -66,7 +66,7 @@ and the communication between frontend, backend and database.
 
 ### Prerequisites
 
-- Node.js
+- Node.js 22.18.x or later within the supported version range (or Node.js 24.12.0 or later)
 - npm
 - A running backend application, either locally or accessible through a configured API endpoint.
 
@@ -75,26 +75,36 @@ and the communication between frontend, backend and database.
 Clone the repository:
 
 ```bash
-git clone YOUR_FRONTEND_REPOSITORY_URL
+git clone https://github.com/Kudinov413x/boulderino-Frontend
 ```
 
 Navigate to the project directory:
 
 ```bash
-cd YOUR_FRONTEND_PROJECT_DIRECTORY
+cd boulderino-Frontend
 ```
 
 Install the dependencies:
 
 ```bash
-npm install
+npm ci
 ```
 
 ### Configuration
 
-<!-- Document environment variables or API configuration here -->
+### Configuration
 
-Configure the backend API URL if required by the application.
+The frontend communicates with the Spring Boot backend through a centralized API configuration.
+
+The backend API URL is currently defined in `src/services/api.ts`:
+
+```typescript
+const API_URL = 'http://localhost:8080'
+```
+
+By default, the frontend expects the backend to be running locally on port `8080`.
+
+If the backend is hosted at a different address or port, update the `API_URL` constant accordingly.
 
 ### Run the Development Server
 
@@ -102,13 +112,13 @@ Configure the backend API URL if required by the application.
 npm run dev
 ```
 
-The application will be available at the local address displayed in your terminal.
+Vite will display the local development URL in the terminal.
 
 ## Related Repository
 
 - [Boulder Diary – Backend](https://github.com/Kudinov413x/boulderino)
 
-## API Documentation
+# API Documentation
 
 The backend provides a RESTful API that enables communication between the Vue.js frontend and the Spring Boot application.
 
@@ -141,6 +151,8 @@ The OpenAPI specification is available at:
 - **AI-assisted boulder creation:** Introduce a feature that allows users to create boulder problems from pictures by analyzing them with AI.
 - **Personalized training strategies:** Implement features for individual training strategies and long-term training plans.
 - **Further testing and optimization:** Expand test coverage and continuously improve application performance and maintainability.
+- **Web Hosting:** The best use of this application would be a Website. The Backend and Frontend such as a remote Database could be hosted on a web server.
+- **Mobile-responsive layouts:** In case that this application is hosted as a webservice, it should be made sure that the layouts also work on mobile devices. some groundwork for this has already been made in the codebase, but it needs further adjustments.
 
 ## Author
 

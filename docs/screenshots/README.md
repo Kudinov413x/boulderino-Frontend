@@ -74,7 +74,7 @@ Boulders are arranged chronologically according to their creation date. To find 
 
 The ProgressView provides a comprehensive set of graphs, statistics, and analysis tools to visualize the user's climbing progress.
 
-It opens with a selection of general performance metrics similar to those presented in the SessionStatsView, but without a date restriction. Additionally, it includes a graph displaying performance peaks over time, featuring an adjustable date range, as well as a grade distribution chart without a date restriction.
+It opens with a selection of general performance metrics similar to those presented in the SessionStatsView, but without a date restriction. Additionally, it includes a graph displaying highest grades achieved over time, featuring an adjustable date range, as well as a grade distribution chart without a date restriction.
 
 ![ProgressView1](ATC_ProgressView.PNG)
 ![ProgressView2](ATC_ProgressView2.PNG)
