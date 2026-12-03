@@ -35,6 +35,22 @@ This repository contains the frontend application, built with Vue.js. It communi
 
 For a complete visual overview and more detailed explanation of all application views and features, see the [Screenshot Gallery](docs/screenshots/README.md).
 
+**Dashboard**
+
+![Dashboard](docs/screenshots/ATC_DashBoard1.PNG)
+
+**Creating Boulder Routes**
+
+![Creating Boulder Routes](docs/screenshots/ATC_CreatingNewBoulder.PNG)
+
+**In-depth Performance Analysis based on Attributes**
+
+![In-depth Performance Analysis](docs/screenshots/ATC_ProgressView6.PNG)
+
+**Insights & Highlights**
+
+![Insights & Highlights](docs/screenshots/ATC_SessionStats3.PNG)
+
 <table>
   <tr>
     <td align="center">Dashboard</td>
