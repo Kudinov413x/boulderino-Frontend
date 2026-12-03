@@ -43,10 +43,10 @@ For a complete visual overview and more detailed explanation of all application 
     <td align="center">Insights & Highlights</td>
   </tr>
   <tr>
-    <td><img src="docs/screenshots/ATC_DashBoard1.PNG" width="300"></td>
-    <td><img src="docs/screenshots/ATC_CreatingNewBoulder.PNG" width="300"></td>
-    <td><img src="docs/screenshots/ATC_ProgressView6.PNG" width="300"></td>
-    <td><img src="docs/screenshots/ATC_ATC_SessionStats3.PNG" width="300"></td>
+    <td><img src="docs/screenshots/ATC_DashBoard1.PNG"></td>
+    <td><img src="docs/screenshots/ATC_CreatingNewBoulder.PNG"></td>
+    <td><img src="docs/screenshots/ATC_ProgressView6.PNG"></td>
+    <td><img src="docs\screenshots\ATC_SessionStats3.PNG"></td>
   </tr>
 </table>
 
