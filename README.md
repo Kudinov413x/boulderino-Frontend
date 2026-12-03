@@ -37,16 +37,16 @@ For a complete visual overview and more detailed explanation of all application 
 
 <table>
   <tr>
-    <td align="center">Landing Page</td>
     <td align="center">Dashboard</td>
     <td align="center">Creating Boulder Routes</td>
     <td align="center">Indepth Performance Analysis based on Attributes</td>
+    <td align="center">Insights & Highlights</td>
   </tr>
   <tr>
-    <td><img src="docs/screenshots/ATC_LandingPage.gif" width="300"></td>
-    <td><img src="docs/screenshots/ATC_DashBoard1.PNG" width="500"></td>
-    <td><img src="docs/screenshots/ATC_CreatingNewBoulder.PNG" width="500"></td>
-    <td><img src="docs/screenshots/ATC_ProgressView6.PNG" width="500"></td>
+    <td><img src="docs/screenshots/ATC_DashBoard1.PNG" width="300"></td>
+    <td><img src="docs/screenshots/ATC_CreatingNewBoulder.PNG" width="300"></td>
+    <td><img src="docs/screenshots/ATC_ProgressView6.PNG" width="300"></td>
+    <td><img src="docs/screenshots/ATC_ATC_SessionStats3.PNG" width="300"></td>
   </tr>
 </table>
 
