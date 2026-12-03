@@ -1,3 +1,4 @@
+import { api } from '@/services/api'
 import type { components } from '@/types/schema'
 
 type LoginRequestDTO = components['schemas']['LoginRequestDTO']
@@ -8,44 +9,30 @@ type RegisterRequestDTO = components['schemas']['RegisterRequestDTO']
 
 type UserResponseDTO = components['schemas']['UserResponseDTO']
 
-const API_URL = 'http://localhost:8080/api'
-
 export async function login(request: LoginRequestDTO): Promise<LoginResponseDTO> {
-  const response = await fetch(`${API_URL}/auth/login`, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify(request),
-  })
-
-  if (!response.ok) {
-    if (response.status === 401) {
+  try {
+    return await api.post<LoginResponseDTO>('/api/auth/login', request)
+  } catch (error) {
+    if (error instanceof Error && error.message === 'API-Fehler: 401') {
       throw new Error('E-Mail oder Passwort ist falsch.')
     }
 
-    throw new Error(`Login fehlgeschlagen: ${response.status}`)
+    throw new Error(
+      `Login fehlgeschlagen: ${error instanceof Error ? error.message : 'Unbekannter Fehler'}`,
+    )
   }
-
-  return response.json()
 }
 
 export async function register(request: RegisterRequestDTO): Promise<UserResponseDTO> {
-  const response = await fetch(`${API_URL}/auth/register`, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify(request),
-  })
-
-  if (!response.ok) {
-    if (response.status === 409) {
+  try {
+    return await api.post<UserResponseDTO>('/api/auth/register', request)
+  } catch (error) {
+    if (error instanceof Error && error.message === 'API-Fehler: 409') {
       throw new Error('Diese E-Mail-Adresse ist bereits registriert.')
     }
 
-    throw new Error(`Registrierung fehlgeschlagen: ${response.status}`)
+    throw new Error(
+      `Registrierung fehlgeschlagen: ${error instanceof Error ? error.message : 'Unbekannter Fehler'}`,
+    )
   }
-
-  return response.json()
 }

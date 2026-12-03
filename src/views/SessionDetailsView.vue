@@ -265,10 +265,7 @@ onBeforeUnmount(() => {
         v-if="showEditAttemptModal && selectedAttempt"
         :attempt="selectedAttempt"
         :session-id="sessionId"
-        @close="
-          showEditAttemptModal = false
-          selectedAttempt = null
-        "
+        @close="((showEditAttemptModal = false), (selectedAttempt = null))"
         @updated="handleAttemptUpdated"
       />
 

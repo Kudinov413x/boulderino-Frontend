@@ -92,8 +92,6 @@ npm ci
 
 ### Configuration
 
-### Configuration
-
 The frontend communicates with the Spring Boot backend through a centralized API configuration.
 
 The backend API URL is currently defined in `src/services/api.ts`:
@@ -118,7 +116,7 @@ Vite will display the local development URL in the terminal.
 
 - [Boulder Diary – Backend](https://github.com/Kudinov413x/boulderino)
 
-# API Documentation
+## API Documentation
 
 The backend provides a RESTful API that enables communication between the Vue.js frontend and the Spring Boot application.
 
@@ -136,13 +134,17 @@ The API supports the management of climbing sessions, user-related data, and ind
 
 The API documentation is generated using OpenAPI and Swagger UI.
 
-After starting the backend locally, the interactive documentation can be accessed at:
+After starting the backend locally, the interactive Swagger UI is available at:
 
-`http://localhost:8080/swagger-ui.html`
+`http://localhost:8080/swagger-ui/index.html`
+
+It provides an overview of the available REST endpoints and allows users to send requests and test the API directly.
 
 The OpenAPI specification is available at:
 
 `http://localhost:8080/v3/api-docs`
+
+It provides machine-readable API specification as JSON.
 
 ## Future Improvements
 

@@ -37,11 +37,13 @@ async function request<T>(endpoint: string, options: RequestInit = {}): Promise<
     throw new Error(`API-Fehler: ${response.status}`)
   }
 
-  if (response.status === 204) {
+  const text = await response.text()
+
+  if (!text) {
     return undefined as T
   }
 
-  return response.json()
+  return JSON.parse(text) as T
 }
 
 export const api = {
