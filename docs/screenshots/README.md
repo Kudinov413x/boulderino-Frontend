@@ -6,7 +6,7 @@ This gallery provides a detailed visual overview of the Boulder Diary applicatio
 
 Gif of the landing page animation. The Landing page offers shortcuts to relevante pages and is the first thing any user sees.
 
-![LandingPage](ATC_LandingPage.git)
+![LandingPage](ATC_LandingPage.gif)
 
 ## 2. Dashboard
 
