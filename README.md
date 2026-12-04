@@ -10,6 +10,26 @@ The application goes beyond basic session tracking by providing detailed statist
 
 This repository contains the frontend application, built with Vue.js. It communicates with a separate backend REST API to manage climbing sessions and retrieve performance-related data.
 
+## Screenshots
+
+**Dashboard**
+
+![Dashboard](docs/screenshots/ATC_DashBoard1.PNG)
+
+**Creating Boulder Routes**
+
+![Creating Boulder Routes](docs/screenshots/ATC_CreatingNewBoulder.PNG)
+
+**In-depth Performance Analysis based on Attributes**
+
+![In-depth Performance Analysis](docs/screenshots/ATC_ProgressView6.PNG)
+
+**Insights & Highlights**
+
+![Insights & Highlights](docs/screenshots/ATC_SessionStats3.PNG)
+
+For a complete visual overview and more detailed explanation of all application views and features, see the [Screenshot Gallery](docs/screenshots/README.md).
+
 ## Features
 
 ### Session Tracking
@@ -31,47 +51,12 @@ This repository contains the frontend application, built with Vue.js. It communi
 - Identify the most efficient sends and most challenging projects.
 - Generate performance insights based on a user's climbing history.
 
-## Screenshots
-
-For a complete visual overview and more detailed explanation of all application views and features, see the [Screenshot Gallery](docs/screenshots/README.md).
-
-**Dashboard**
-
-![Dashboard](docs/screenshots/ATC_DashBoard1.PNG)
-
-**Creating Boulder Routes**
-
-![Creating Boulder Routes](docs/screenshots/ATC_CreatingNewBoulder.PNG)
-
-**In-depth Performance Analysis based on Attributes**
-
-![In-depth Performance Analysis](docs/screenshots/ATC_ProgressView6.PNG)
-
-**Insights & Highlights**
-
-![Insights & Highlights](docs/screenshots/ATC_SessionStats3.PNG)
-
-<table>
-  <tr>
-    <td align="center">Dashboard</td>
-    <td align="center">Creating Boulder Routes</td>
-    <td align="center">Indepth Performance Analysis based on Attributes</td>
-    <td align="center">Insights & Highlights</td>
-  </tr>
-  <tr>
-    <td><img src="docs/screenshots/ATC_DashBoard1.PNG"></td>
-    <td><img src="docs/screenshots/ATC_CreatingNewBoulder.PNG"></td>
-    <td><img src="docs/screenshots/ATC_ProgressView6.PNG"></td>
-    <td><img src="docs\screenshots\ATC_SessionStats3.PNG"></td>
-  </tr>
-</table>
-
 ## Tech Stack
 
 - **Frontend:** Vue.js, TypeScript, Vite
-- **Backend:** Java, Spring Boot (Spring Web, Spring Security), Spring Data JPA (Hibernate), Maven
+- **Backend:** Java 26, Spring Boot 4.1.2 (Spring Web, Spring Security), Spring Data JPA (Hibernate), Maven
 - **Database:** MariaDB
-- **API:** REST
+- **API:** REST (Spring WebMVC)
 
 ## Architecture
 
@@ -137,9 +122,31 @@ npm run dev
 
 Vite will display the local development URL in the terminal.
 
-## Related Repository
+## Desktop Application (Windows)
 
-- [Boulder Diary – Backend](https://github.com/Kudinov413x/boulderino)
+In addition to the development setup, Above the Clouds is available as a standalone Windows desktop application built with Electron.
+
+The application bundles all required components:
+
+- **Frontend:** Vue.js application
+- **Backend:** Java Spring Boot REST API
+- **Database:** MariaDB
+
+The backend and database are automatically started when launching the desktop application. Users do not need to manually start individual components or configure the development environment.
+
+### Installation
+
+A prebuilt Windows installer (`.exe`) is available through GitHub Releases.
+
+**[Download the latest Windows release](https://github.com/Kudinov413x/boulderino-Frontend/releases/latest)**
+
+To install the application:
+
+1. Download the Windows installer (`.exe`).
+2. Run the installer and follow the installation instructions.
+3. Launch Above the Clouds using the desktop shortcut.
+
+After installation, the application can be used directly without manually starting the frontend, backend, or database.
 
 ## API Documentation
 
@@ -171,6 +178,10 @@ The OpenAPI specification is available at:
 
 It provides machine-readable API specification as JSON.
 
+## Related Repository
+
+- [Boulder Diary – Backend](https://github.com/Kudinov413x/boulderino)
+
 ## Future Improvements
 
 - **Improved grip type handling:** Grip types could be implemented using a `HashSet` or `@ElementCollection` to account for different holds used on the same route.
@@ -178,8 +189,8 @@ It provides machine-readable API specification as JSON.
 - **AI-assisted boulder creation:** Introduce a feature that allows users to create boulder problems from pictures by analyzing them with AI.
 - **Personalized training strategies:** Implement features for individual training strategies and long-term training plans.
 - **Further testing and optimization:** Expand test coverage and continuously improve application performance and maintainability.
-- **Web Hosting:** The best use of this application would be a Website. The Backend and Frontend such as a remote Database could be hosted on a web server.
-- **Mobile-responsive layouts:** In case that this application is hosted as a webservice, it should be made sure that the layouts also work on mobile devices. some groundwork for this has already been made in the codebase, but it needs further adjustments.
+- **Web Hosting:** Deploy the frontend and backend to a web server and connect them to a remotely hosted database to make the application accessible as a web service.
+- **Mobile-responsive layouts:** In case of web hosting, the user interface should be adapted for mobile devices to ensure a consistent user experience across different screen sizes. Initial groundwork for responsive layouts is already present in the codebase, but further adjustments are needed.
 
 ## Author
 
